@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="GIVServiceService" targetNamespace="http://evolution.ueg.br.givwebservice/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://evolution.ueg.br.givwebservice/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+  <wsdl:types>
+    <schema xmlns="http://www.w3.org/2001/XMLSchema">
+  <import namespace="http://evolution.ueg.br.givwebservice/" schemaLocation="givservice_schema1.xsd"/>
+</schema>
+  </wsdl:types>
+  <wsdl:message name="gravarVisitante">
+    <wsdl:part name="parameters" element="tns:gravarVisitante">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="autorizarVisita">
+    <wsdl:part name="parameters" element="tns:autorizarVisita">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="listarVisitas">
+    <wsdl:part name="parameters" element="tns:listarVisitas">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="redefinirSenhaResponse">
+    <wsdl:part name="parameters" element="tns:redefinirSenhaResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="pesquisarFoto">
+    <wsdl:part name="parameters" element="tns:pesquisarFoto">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="excluirVisitanteResponse">
+    <wsdl:part name="parameters" element="tns:excluirVisitanteResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getPessoaDaSessao">
+    <wsdl:part name="parameters" element="tns:getPessoaDaSessao">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="excluirVisitante">
+    <wsdl:part name="parameters" element="tns:excluirVisitante">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getPessoaDaSessaoResponse">
+    <wsdl:part name="parameters" element="tns:getPessoaDaSessaoResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="finalizarSessao">
+    <wsdl:part name="parameters" element="tns:finalizarSessao">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="listarVisitasResponse">
+    <wsdl:part name="parameters" element="tns:listarVisitasResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="listarVisitantes">
+    <wsdl:part name="parameters" element="tns:listarVisitantes">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="salvarFotoResponse">
+    <wsdl:part name="parameters" element="tns:salvarFotoResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="finalizarSessaoResponse">
+    <wsdl:part name="parameters" element="tns:finalizarSessaoResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="autenticarResponse">
+    <wsdl:part name="parameters" element="tns:autenticarResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="pesquisarFotoResponse">
+    <wsdl:part name="parameters" element="tns:pesquisarFotoResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="listarVisitantesResponse">
+    <wsdl:part name="parameters" element="tns:listarVisitantesResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="salvarFoto">
+    <wsdl:part name="parameters" element="tns:salvarFoto">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="autorizarVisitaResponse">
+    <wsdl:part name="parameters" element="tns:autorizarVisitaResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="recuperarSenhaResponse">
+    <wsdl:part name="parameters" element="tns:recuperarSenhaResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="gravarVisitanteResponse">
+    <wsdl:part name="parameters" element="tns:gravarVisitanteResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="autenticar">
+    <wsdl:part name="parameters" element="tns:autenticar">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="recuperarSenha">
+    <wsdl:part name="parameters" element="tns:recuperarSenha">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="redefinirSenha">
+    <wsdl:part name="parameters" element="tns:redefinirSenha">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="GIVService">
+    <wsdl:operation name="gravarVisitante">
+      <wsdl:input name="gravarVisitante" message="tns:gravarVisitante">
+    </wsdl:input>
+      <wsdl:output name="gravarVisitanteResponse" message="tns:gravarVisitanteResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="autorizarVisita">
+      <wsdl:input name="autorizarVisita" message="tns:autorizarVisita">
+    </wsdl:input>
+      <wsdl:output name="autorizarVisitaResponse" message="tns:autorizarVisitaResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="listarVisitas">
+      <wsdl:input name="listarVisitas" message="tns:listarVisitas">
+    </wsdl:input>
+      <wsdl:output name="listarVisitasResponse" message="tns:listarVisitasResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="pesquisarFoto">
+      <wsdl:input name="pesquisarFoto" message="tns:pesquisarFoto">
+    </wsdl:input>
+      <wsdl:output name="pesquisarFotoResponse" message="tns:pesquisarFotoResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getPessoaDaSessao">
+      <wsdl:input name="getPessoaDaSessao" message="tns:getPessoaDaSessao">
+    </wsdl:input>
+      <wsdl:output name="getPessoaDaSessaoResponse" message="tns:getPessoaDaSessaoResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="excluirVisitante">
+      <wsdl:input name="excluirVisitante" message="tns:excluirVisitante">
+    </wsdl:input>
+      <wsdl:output name="excluirVisitanteResponse" message="tns:excluirVisitanteResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="finalizarSessao">
+      <wsdl:input name="finalizarSessao" message="tns:finalizarSessao">
+    </wsdl:input>
+      <wsdl:output name="finalizarSessaoResponse" message="tns:finalizarSessaoResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="listarVisitantes">
+      <wsdl:input name="listarVisitantes" message="tns:listarVisitantes">
+    </wsdl:input>
+      <wsdl:output name="listarVisitantesResponse" message="tns:listarVisitantesResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="salvarFoto">
+      <wsdl:input name="salvarFoto" message="tns:salvarFoto">
+    </wsdl:input>
+      <wsdl:output name="salvarFotoResponse" message="tns:salvarFotoResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="autenticar">
+      <wsdl:input name="autenticar" message="tns:autenticar">
+    </wsdl:input>
+      <wsdl:output name="autenticarResponse" message="tns:autenticarResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="recuperarSenha">
+      <wsdl:input name="recuperarSenha" message="tns:recuperarSenha">
+    </wsdl:input>
+      <wsdl:output name="recuperarSenhaResponse" message="tns:recuperarSenhaResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="redefinirSenha">
+      <wsdl:input name="redefinirSenha" message="tns:redefinirSenha">
+    </wsdl:input>
+      <wsdl:output name="redefinirSenhaResponse" message="tns:redefinirSenhaResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="GIVServiceServiceSoapBinding" type="tns:GIVService">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="gravarVisitante">
+      <soap:operation soapAction="urn:GravarVisitante" style="document"/>
+      <wsdl:input name="gravarVisitante">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="gravarVisitanteResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="autorizarVisita">
+      <soap:operation soapAction="urn:AutorizarVisita" style="document"/>
+      <wsdl:input name="autorizarVisita">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="autorizarVisitaResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="listarVisitas">
+      <soap:operation soapAction="urn:ListarVisitas" style="document"/>
+      <wsdl:input name="listarVisitas">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="listarVisitasResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="pesquisarFoto">
+      <soap:operation soapAction="urn:PesquisarFoto" style="document"/>
+      <wsdl:input name="pesquisarFoto">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="pesquisarFotoResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getPessoaDaSessao">
+      <soap:operation soapAction="urn:GetPessoaDaSessao" style="document"/>
+      <wsdl:input name="getPessoaDaSessao">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="getPessoaDaSessaoResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="excluirVisitante">
+      <soap:operation soapAction="urn:ExcluirVisitante" style="document"/>
+      <wsdl:input name="excluirVisitante">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="excluirVisitanteResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="finalizarSessao">
+      <soap:operation soapAction="urn:FinalizarSessao" style="document"/>
+      <wsdl:input name="finalizarSessao">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="finalizarSessaoResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="listarVisitantes">
+      <soap:operation soapAction="urn:ListarVisitantes" style="document"/>
+      <wsdl:input name="listarVisitantes">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="listarVisitantesResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="salvarFoto">
+      <soap:operation soapAction="urn:SalvarFoto" style="document"/>
+      <wsdl:input name="salvarFoto">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="salvarFotoResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="autenticar">
+      <soap:operation soapAction="urn:Autenticar" style="document"/>
+      <wsdl:input name="autenticar">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="autenticarResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="recuperarSenha">
+      <soap:operation soapAction="urn:RecuperarSenha" style="document"/>
+      <wsdl:input name="recuperarSenha">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="recuperarSenhaResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="redefinirSenha">
+      <soap:operation soapAction="urn:RedefinirSenha" style="document"/>
+      <wsdl:input name="redefinirSenha">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="redefinirSenhaResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="GIVServiceService">
+    <wsdl:port name="GIVServicePort" binding="tns:GIVServiceServiceSoapBinding">
+      <soap:address location="http://localhost:8080/giv_webservice/services"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

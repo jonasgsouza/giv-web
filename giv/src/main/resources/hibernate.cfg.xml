@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+		"-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+		"http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <property name="hibernate.connection.driver_class">org.postgresql.Driver</property>
+        <property name="hibernate.connection.url">jdbc:postgresql://localhost:5432/giv</property>
+        <property name="hibernate.connection.username">postgres</property>
+        <property name="hibernate.dialect">org.hibernate.dialect.PostgreSQLDialect</property>
+        <property name="hibernate.show_sql">true</property>
+		<property name="hibernate.format_sql">false</property>
+		<property name="hbm2ddl.auto">update</property>
+		
+		<mapping class="br.ueg.evolution.modelo.Pessoa"/>
+		<mapping class="br.ueg.evolution.modelo.Porteiro"/>
+		<mapping class="br.ueg.evolution.modelo.GestorCondominio"/>
+		<mapping class="br.ueg.evolution.modelo.Morador"/>
+		<mapping class="br.ueg.evolution.modelo.Telefone"/>
+		<mapping class="br.ueg.evolution.modelo.Visitante"/>
+		<mapping class="br.ueg.evolution.modelo.Visita"/>
+		<mapping class="br.ueg.evolution.modelo.Controle"/>
+		<mapping class="br.ueg.evolution.modelo.Motivo"/>
+    </session-factory>
+</hibernate-configuration>

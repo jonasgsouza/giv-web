@@ -1,0 +1,282 @@
+<xs:schema xmlns:tns="http://evolution.ueg.br.givwebservice/" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="unqualified" targetNamespace="http://evolution.ueg.br.givwebservice/" version="1.0">
+
+  <xs:element name="autenticar" type="tns:autenticar"/>
+
+  <xs:element name="autenticarResponse" type="tns:autenticarResponse"/>
+
+  <xs:element name="autorizarVisita" type="tns:autorizarVisita"/>
+
+  <xs:element name="autorizarVisitaResponse" type="tns:autorizarVisitaResponse"/>
+
+  <xs:element name="excluirVisitante" type="tns:excluirVisitante"/>
+
+  <xs:element name="excluirVisitanteResponse" type="tns:excluirVisitanteResponse"/>
+
+  <xs:element name="finalizarSessao" type="tns:finalizarSessao"/>
+
+  <xs:element name="finalizarSessaoResponse" type="tns:finalizarSessaoResponse"/>
+
+  <xs:element name="getPessoaDaSessao" type="tns:getPessoaDaSessao"/>
+
+  <xs:element name="getPessoaDaSessaoResponse" type="tns:getPessoaDaSessaoResponse"/>
+
+  <xs:element name="gravarVisitante" type="tns:gravarVisitante"/>
+
+  <xs:element name="gravarVisitanteResponse" type="tns:gravarVisitanteResponse"/>
+
+  <xs:element name="listarVisitantes" type="tns:listarVisitantes"/>
+
+  <xs:element name="listarVisitantesResponse" type="tns:listarVisitantesResponse"/>
+
+  <xs:element name="listarVisitas" type="tns:listarVisitas"/>
+
+  <xs:element name="listarVisitasResponse" type="tns:listarVisitasResponse"/>
+
+  <xs:element name="pesquisarFoto" type="tns:pesquisarFoto"/>
+
+  <xs:element name="pesquisarFotoResponse" type="tns:pesquisarFotoResponse"/>
+
+  <xs:element name="recuperarSenha" type="tns:recuperarSenha"/>
+
+  <xs:element name="recuperarSenhaResponse" type="tns:recuperarSenhaResponse"/>
+
+  <xs:element name="redefinirSenha" type="tns:redefinirSenha"/>
+
+  <xs:element name="redefinirSenhaResponse" type="tns:redefinirSenhaResponse"/>
+
+  <xs:element name="retorno" type="tns:retorno"/>
+
+  <xs:element name="salvarFoto" type="tns:salvarFoto"/>
+
+  <xs:element name="salvarFotoResponse" type="tns:salvarFotoResponse"/>
+
+  <xs:element name="telefone" type="tns:telefone"/>
+
+  <xs:element name="visitante" type="tns:visitante"/>
+
+  <xs:complexType name="gravarVisitante">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="arg0" type="tns:visitante"/>
+      <xs:element minOccurs="0" name="arg1" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="visitante">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="id_visitante" type="xs:int"/>
+      <xs:element minOccurs="0" name="nome" type="xs:string"/>
+      <xs:element minOccurs="0" name="caminho_foto" type="xs:string"/>
+      <xs:element name="ativo" type="xs:boolean"/>
+      <xs:element minOccurs="0" name="imagem_base64" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="gravarVisitanteResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:retorno"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="retorno">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="lista" nillable="true" type="xs:anyType"/>
+      <xs:element minOccurs="0" name="mensagem" type="xs:string"/>
+      <xs:element minOccurs="0" name="modelo" type="xs:anyType"/>
+      <xs:element name="ok" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="autorizarVisita">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="arg0" type="tns:visita"/>
+      <xs:element minOccurs="0" name="arg1" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="visita">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="dataFinalPrevista" type="xs:dateTime"/>
+      <xs:element minOccurs="0" name="dataInicialPrevista" type="xs:dateTime"/>
+      <xs:element minOccurs="0" name="id" type="xs:int"/>
+      <xs:element minOccurs="0" name="modelo" type="xs:string"/>
+      <xs:element minOccurs="0" name="morador" type="tns:morador"/>
+      <xs:element minOccurs="0" name="placaCarro" type="xs:string"/>
+      <xs:element minOccurs="0" name="visitante" type="tns:visitante"/>
+      <xs:element minOccurs="0" name="status" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="morador">
+    <xs:complexContent>
+      <xs:extension base="tns:pessoa">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="email" type="xs:string"/>
+          <xs:element minOccurs="0" name="endereco" type="xs:string"/>
+          <xs:element minOccurs="0" name="gestor" type="tns:gestorCondominio"/>
+          <xs:element minOccurs="0" name="nome" type="xs:string"/>
+          <xs:element minOccurs="0" name="primeiro_acesso" type="xs:boolean"/>
+          <xs:element maxOccurs="unbounded" minOccurs="0" name="telefones" nillable="true" type="tns:telefone"/>
+          <xs:element maxOccurs="unbounded" minOccurs="0" name="visitantes" nillable="true" type="tns:visitante"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="pessoa">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ativo" type="xs:boolean"/>
+      <xs:element minOccurs="0" name="cpf" type="xs:string"/>
+      <xs:element minOccurs="0" name="id_pessoa" type="xs:int"/>
+      <xs:element minOccurs="0" name="senha" type="xs:string"/>
+      <xs:element minOccurs="0" name="tipo" type="xs:string"/>
+      <xs:element minOccurs="0" name="usuario" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="gestorCondominio">
+    <xs:complexContent>
+      <xs:extension base="tns:pessoa">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="email" type="xs:string"/>
+          <xs:element minOccurs="0" name="nome" type="xs:string"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="telefone">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="id_telefone" type="xs:int"/>
+      <xs:element minOccurs="0" name="numero" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="autorizarVisitaResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:retorno"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="listarVisitas">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="arg0" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="listarVisitasResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:retorno"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="pesquisarFoto">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="arg0" type="tns:visitante"/>
+      <xs:element minOccurs="0" name="arg1" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="pesquisarFotoResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:retorno"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getPessoaDaSessao">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="arg0" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getPessoaDaSessaoResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:retorno"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="excluirVisitante">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="arg0" type="tns:visitante"/>
+      <xs:element minOccurs="0" name="arg1" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="excluirVisitanteResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:retorno"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="finalizarSessao">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="arg0" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="finalizarSessaoResponse">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="listarVisitantes">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="arg0" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="listarVisitantesResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:retorno"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="salvarFoto">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="arg0" type="tns:morador"/>
+      <xs:element minOccurs="0" name="arg1" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="salvarFotoResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:retorno"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="autenticar">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="arg0" type="xs:string"/>
+      <xs:element minOccurs="0" name="arg1" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="autenticarResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:retorno"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="recuperarSenha">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="arg0" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="recuperarSenhaResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:retorno"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="redefinirSenha">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="arg0" type="tns:morador"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="redefinirSenhaResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:retorno"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
